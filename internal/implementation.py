@@ -10,7 +10,6 @@ from internal.abstraction import GenerateData, ParseDataSource
 # and yields each row as a dictionary with
 # timestamp values converted to ISO format.
 class CSVParser(ParseDataSource):
-    
     def __init__(self, file_path: str):
         self.file_path = file_path
 
@@ -40,7 +39,7 @@ class MQTTGenerator(GenerateData):
         self.broker_host = broker_host
         self.broker_port = broker_port
         self.topic = topic
-        self.client_id = client_id or "localhost"
+        self.client_id = client_id or "backent-producer"
 
         # Initialize MQTT client
         self.client = mqtt.Client(client_id=self.client_id, clean_session=True)
